@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Kelas 91 | MTsN 32 Jakarta</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5;
+        }
+        .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .nav-link {
+            transition: all 0.2s ease-in-out;
+            border-bottom: 3px solid transparent;
+        }
+        .nav-link.active {
+            border-bottom-color: #4f46e5;
+            color: #4f46e5;
+            font-weight: 600;
+        }
+        .nav-link:not(.active):hover {
+            color: #4f46e5;
+        }
+        .fade-in-content {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .iframe-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 125%; /* Aspect ratio for mobile-first */
+            height: 0;
+            overflow: hidden;
+        }
+        @media (min-width: 768px) {
+            .iframe-container {
+                padding-bottom: 75%; /* 4:3 aspect ratio for desktop */
+            }
+        }
+        .iframe-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <div class="min-h-screen flex flex-col">
+        <!-- Header & Navigation -->
+        <header class="bg-white shadow-md sticky top-0 z-40">
+            <div class="container mx-auto px-6">
+                <div class="flex justify-between items-center py-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-indigo-700 text-white w-10 h-10 rounded-lg flex items-center justify-center shadow-lg">
+                            <i class="fas fa-school text-xl"></i>
+                        </div>
+                        <div>
+                            <h1 class="font-display text-xl font-extrabold text-gray-900">Kelas 91</h1>
+                            <p class="text-xs text-gray-500">Portal Informasi & Keuangan</p>
+                        </div>
+                    </div>
+                    <!-- Desktop Navigation -->
+                    <nav class="hidden md:flex items-center space-x-4">
+                        <a href="#dashboard" class="nav-link active px-3 py-2 text-gray-700">Dashboard</a>
+                        <a href="#data-siswa" class="nav-link px-3 py-2 text-gray-700">Data Siswa</a>
+                        <a href="#struktur-kelas" class="nav-link px-3 py-2 text-gray-700">Struktur Kelas</a>
+                        <a href="#bantuan" class="nav-link px-3 py-2 text-gray-700">Bantuan</a>
+                    </nav>
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" class="md:hidden text-gray-700 text-2xl">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- Mobile Navigation Menu -->
+            <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-200">
+                <nav class="flex flex-col p-4 space-y-2">
+                    <a href="#dashboard" class="nav-link active text-gray-700 p-2 rounded-md text-center">Dashboard</a>
+                    <a href="#data-siswa" class="nav-link text-gray-700 p-2 rounded-md text-center">Data Siswa</a>
+                    <a href="#struktur-kelas" class="nav-link text-gray-700 p-2 rounded-md text-center">Struktur Kelas</a>
+                    <a href="#bantuan" class="nav-link text-gray-700 p-2 rounded-md text-center">Bantuan</a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main id="main-content" class="flex-grow container mx-auto p-6 md:p-10">
+            <!-- Section: Dashboard Keuangan -->
+            <section id="dashboard" class="page-content fade-in-content">
+                <h2 class="font-display text-3xl font-bold text-gray-900 mb-2">Dashboard Keuangan</h2>
+                <p class="text-gray-600 mb-8">Laporan kas kelas terperinci yang diperbarui secara real-time.</p>
+                <div class="bg-white p-4 sm:p-6 rounded-xl shadow-lg border border-gray-200">
+                    <div class="iframe-container rounded-lg overflow-hidden border border-gray-300">
+                        <iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vSHxxXW5TxDo48t26enOC_-RQRA0is8MsXnPSis7xmHJI5wSKY49XBbVnygDzqhYujXqW3a3U0DX7o2/pubhtml?gid=0&amp;single=true&amp;widget=true&amp;headers=false" class="w-full h-full border-0" frameborder="0" scrolling="yes">Memuat data...</iframe>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Data Siswa -->
+            <section id="data-siswa" class="page-content fade-in-content hidden">
+                <h2 class="font-display text-3xl font-bold text-gray-900 mb-2">Data Siswa Kelas 91</h2>
+                <p class="text-gray-600 mb-8">Daftar lengkap siswa-siswi periode 2025-2026.</p>
+                <div class="bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left text-gray-500">
+                            <thead class="text-xs text-gray-700 uppercase bg-gray-100">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3">No</th>
+                                    <th scope="col" class="px-6 py-3">Nama Lengkap</th>
+                                    <th scope="col" class="px-6 py-3">NIS</th>
+                                    <th scope="col" class="px-6 py-3">NISN</th>
+                                    <th scope="col" class="px-6 py-3">JK</th>
+                                </tr>
+                            </thead>
+                            <tbody id="student-list-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Struktur Kelas -->
+            <section id="struktur-kelas" class="page-content fade-in-content hidden">
+                <h2 class="font-display text-3xl font-bold text-gray-900 mb-2">Struktur Organisasi Kelas</h2>
+                <p class="text-gray-600 mb-8">Perangkat kelas yang bertugas untuk periode 2025-2026.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </section>
+
+            <!-- Section: Bantuan & Kontak -->
+            <section id="bantuan" class="page-content fade-in-content hidden">
+                <h2 class="font-display text-3xl font-bold text-gray-900 mb-2">Bantuan & Kontak</h2>
+                <p class="text-gray-600 mb-8">Informasi dan panduan mengenai portal ini.</p>
+                <div class="bg-white p-6 sm:p-8 rounded-xl shadow-lg border border-gray-200 space-y-6">
+                    <div>
+                        <h3 class="font-bold text-lg text-gray-800 flex items-center"><i class="fas fa-info-circle text-indigo-500 mr-3"></i>Tentang Portal Ini</h3>
+                        <p class="mt-2 text-gray-600">Portal ini dirancang sebagai pusat informasi satu pintu untuk semua hal yang berkaitan dengan administrasi dan keuangan Kelas 91. Tujuannya adalah untuk meningkatkan transparansi dan memudahkan akses informasi bagi seluruh siswa dan orang tua.</p>
+                    </div>
+                    <div class="border-t pt-6">
+                        <h3 class="font-bold text-lg text-gray-800 flex items-center"><i class="fas fa-exclamation-triangle text-yellow-500 mr-3"></i>Menemukan Kesalahan Data?</h3>
+                        <p class="mt-2 text-gray-600">Seluruh data keuangan bersumber langsung dari Google Sheets yang dikelola oleh bendahara. Jika Anda menemukan ketidaksesuaian atau kesalahan dalam pencatatan, harap segera hubungi penanggung jawab di bawah ini untuk proses verifikasi dan koreksi.</p>
+                    </div>
+                    <div class="border-t pt-6">
+                        <h3 class="font-bold text-lg text-gray-800 flex items-center"><i class="fas fa-users-cog text-green-500 mr-3"></i>Penanggung Jawab</h3>
+                        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                            <div class="bg-gray-50 p-4 rounded-lg"><p class="font-semibold text-gray-700">Sekretaris Kelas</p><p class="text-gray-500">Abdullah Farras Hazim</p><p class="text-gray-500">(Bertanggung jawab atas data siswa & struktur)</p></div>
+                            <div class="bg-gray-50 p-4 rounded-lg"><p class="font-semibold text-gray-700">Bendahara Kelas</p><p class="text-gray-500">Aisyah Binnur</p><p class="text-gray-500">(Bertanggung jawab atas data keuangan)</p></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-white mt-12 border-t">
+            <div class="container mx-auto px-6 py-6 text-center text-sm text-gray-500">
+                <p>&copy; 2025 Kelas 91 MTsN 32 Jakarta. Seluruh Hak Cipta Dilindungi.</p>
+                <p class="mt-2">Dibuat oleh <a href="http://totiard.github.io/Profile-New" target="_blank" class="font-semibold text-indigo-600 hover:underline">Toti Ardiansyah</a></p>
+            </div>
+        </footer>
+    </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const studentData = [
+            { no: 1, nis: '240002', nisn: '0117986978', nama: 'ABDULLAH FARRAS HAZIM', jk: 'L' }, { no: 2, nis: '230008', nisn: '3100363433', nama: 'AISYAH BINNUR', jk: 'P' }, { no: 3, nis: '230026', nisn: '3100414376', nama: 'ASNA ROYANI', jk: 'P' }, { no: 4, nis: '230032', nisn: '0115280501', nama: 'AZKIAH KAYLA SYA\'RA', jk: 'P' }, { no: 5, nis: '230039', nisn: '0108313798', nama: 'BINTANG RAMADHAN', jk: 'L' }, { no: 6, nis: '230048', nisn: '0106387940', nama: 'DIMAS FAKHRI RAFIQI', jk: 'L' }, { no: 7, nis: '230053', nisn: '3108454656', nama: 'FAATHIR GHAITS ALFAHD', jk: 'L' }, { no: 8, nis: '230058', nisn: '0109806222', nama: 'FARAH NADIA HAYFA AZKA', jk: 'P' }, { no: 9, nis: '240071', nisn: '0114913545', nama: 'HAGAN AQIELAH ABBASY', jk: 'L' }, { no: 10, nis: '230074', nisn: '0111093509', nama: 'HAVILLAH RATU MAULUDY', jk: 'P' }, { no: 11, nis: '240078', nisn: '3105595592', nama: 'IKA ZAHRA AMELIA', jk: 'P' }, { no: 12, nis: '240081', nisn: '3110225156', nama: 'JANEETA ZAKIYYAH RINJANI', jk: 'P' }, { no: 13, nis: '240086', nisn: '0116394309', nama: 'KAYLA NUR AS\'SYIFA', jk: 'P' }, { no: 14, nis: '240105', nisn: '0109057147', nama: 'MOCHAMMAD FADLI ABDILLAH PUTRA', jk: 'L' }, { no: 15, nis: '240120', nisn: '0107550446', nama: 'MUHAMMAD FATHIR AZHAR', jk: 'L' }, { no: 16, nis: '240127', nisn: '3107041736', nama: 'MUHAMMAD SYAFIQ ALGHIFARI', jk: 'L' }, { no: 17, nis: '240128', nisn: '3117695060', nama: 'MUHAMMAD WIDAD MUMTAZ', jk: 'L' }, { no: 18, nis: '240130', nisn: '0118154798', nama: 'MUIDA AMMARA', jk: 'P' }, { no: 19, nis: '240131', nisn: '0112186759', nama: 'MUTHIA PUTRI MAHENDRA', jk: 'P' }, { no: 20, nis: '240133', nisn: '0115822091', nama: 'NADZHIFAH SALSABILA NURADLINIYA', jk: 'P' }, { no: 21, nis: '250187', nisn: '0108232812', nama: 'NAIRA HAKYMATUNNUHA', jk: 'P' }, { no: 22, nis: '240136', nisn: '0103672885', nama: 'NAMJA AUNUR FAJAR SUGIHATI', jk: 'L' }, { no: 23, nis: '240141', nisn: '0116792890', nama: 'NIKITA KEZIAH SANDYTA', jk: 'P' }, { no: 24, nis: '240149', nisn: '0117576910', nama: 'RAEESA DZASKIYA', jk: 'P' }, { no: 25, nis: '240152', nisn: '3111056486', nama: 'RAFFAN ALFARIZKI MUNADI', jk: 'L' }, { no: 26, nis: '240157', nisn: '3112211743', nama: 'RAKEEM GHANI ASSAKHA', jk: 'L' }, { no: 27, nis: '240165', nisn: '3101901777', nama: 'SHIBAA ANISA PUTRI', jk: 'P' }, { no: 28, nis: '240170', nisn: '0104763382', nama: 'SYAIMA ZALFA RAMA', jk: 'P' }, { no: 29, nis: '240176', nisn: '0119594723', nama: 'TAZKIA AMalia NAZEHA', jk: 'P' }, { no: 30, nis: '240180', nisn: '3119252928', nama: 'WAYAN GENTA AJWAD PRATAMA PUTRA', jk: 'L' }, { no: 31, nis: '230181', nisn: '3108969533', nama: 'WISNU HARYO NUGROHO', jk: 'L' }, { no: 32, nis: '230190', nisn: '3119148769', nama: 'ZULFA ZAHIDAH', jk: 'P' },
+        ];
+        const classStructureData = [
+            { role: 'Wali Kelas', name: 'Nama Guru, S.Pd.', icon: 'fas fa-user-tie', color: 'bg-green-500' }, { role: 'Ketua Kelas', name: 'Rakeem Ghani Assakha', icon: 'fas fa-user-graduate', color: 'bg-blue-500' }, { role: 'Wakil Ketua Kelas', name: 'Kayla Nur As\'syifa', icon: 'fas fa-user-graduate', color: 'bg-blue-500' }, { role: 'Sekretaris', name: 'Abdullah Farras Hazim', icon: 'fas fa-edit', color: 'bg-yellow-500' }, { role: 'Bendahara', name: 'Aisyah Binnur', icon: 'fas fa-cash-register', color: 'bg-red-500' }, { role: 'Seksi Kebersihan', name: 'Wayan Genta A. P. P.', icon: 'fas fa-broom', color: 'bg-purple-500' },
+        ];
+
+        const studentTableBody = document.getElementById('student-list-table-body');
+        studentTableBody.innerHTML = studentData.map(s => `<tr class="bg-white border-b hover:bg-gray-50"><td class="px-6 py-4 font-medium text-gray-900">${s.no}</td><td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">${s.nama}</td><td class="px-6 py-4">${s.nis}</td><td class="px-6 py-4">${s.nisn}</td><td class="px-6 py-4">${s.jk}</td></tr>`).join('');
+
+        const structureContainer = document.querySelector('#struktur-kelas .grid');
+        structureContainer.innerHTML = classStructureData.map(p => `<div class="bg-white p-5 rounded-xl shadow-md border border-gray-200 flex items-center space-x-4"><div class="${p.color} text-white w-12 h-12 rounded-full flex items-center justify-center"><i class="${p.icon} text-xl"></i></div><div><p class="font-bold text-gray-800">${p.role}</p><p class="text-sm text-gray-600">${p.name}</p></div></div>`).join('');
+
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pageContents = document.querySelectorAll('.page-content');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        function switchPage(targetId) {
+            pageContents.forEach(page => page.classList.toggle('hidden', '#' + page.id !== targetId));
+            navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === targetId));
+            window.scrollTo(0, 0);
+        }
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                switchPage(targetId);
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    });
+</script>
+</body>
+</html>
